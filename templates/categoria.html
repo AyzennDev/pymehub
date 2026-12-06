@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300 scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - PymeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 flex flex-col min-h-screen">
+
+    <header class="glass-header sticky top-0 z-50 p-3 shadow-sm dark:shadow-none transition-colors">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 md:gap-6">
+            <a href="inicio.html" class="flex items-center gap-3 text-3xl font-bold tracking-tighter text-slate-900 dark:text-white transition-colors hover:opacity-80 group">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
+                </svg>
+                <span>PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </a>
+            
+            <div class="flex-1 max-w-2xl relative hidden md:block">
+                <input type="text" placeholder="¿Qué negocio local buscas hoy?" 
+                       class="w-full py-2.5 px-5 rounded-full border-slate-200 dark:border-slate-700 border-2 bg-white/60 dark:bg-slate-800 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800 transition-all dark:text-white placeholder-slate-400 dark:placeholder-slate-500">
+                <button class="absolute right-3 top-2 text-cyan-600 dark:text-cyan-400 bg-cyan-100 dark:bg-slate-700 p-1.5 rounded-full text-xs hover:bg-cyan-200 dark:hover:bg-slate-600 transition-colors">🔍</button>
+            </div>
+
+            <div class="flex items-center gap-4 text-sm ml-auto md:ml-0">
+                <div class="relative">
+                    <button onclick="toggleAccesibilidad()" class="text-xl p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition" aria-label="Accesibilidad">⚙️</button>
+                    <div id="menu-accesibilidad" class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 p-4 z-50">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Accesibilidad</p>
+                        <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-700 p-2 rounded-lg mb-3">
+                            <button onclick="cambiarTamanoTexto(-5)" class="font-bold text-lg px-2 hover:text-cyan-600 dark:text-white">-A</button>
+                            <button onclick="restablecerTexto()" class="font-bold text-sm text-slate-500 dark:text-slate-400">Reset</button>
+                            <button onclick="cambiarTamanoTexto(5)" class="font-bold text-lg px-2 hover:text-cyan-600 dark:text-white">A+</button>
+                        </div>
+                        <button onclick="toggleModoOscuro()" class="w-full text-left flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition dark:text-white">
+                            <span id="texto-tema">Modo Oscuro</span><span id="icono-tema" class="text-lg">🌙</span>
+                        </button>
+                    </div>
+                </div>
+                <a href="login.html" class="hidden md:block bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-5 py-2 rounded-full font-bold hover:shadow-cyan-500/30 shadow-lg transition">Ingresar</a>
+                <a href="carrito.html" class="relative group ml-2">
+                    <span class="text-2xl group-hover:scale-110 transition block">🛒</span>
+                    <span class="absolute -top-1 -right-2 bg-purple-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto p-4 md:p-8 w-full">
+        
+        <div class="text-center mb-10 mt-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-950 dark:text-white mb-4 tracking-tight">Explora por Categorías</h1>
+            <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">Encuentra exactamente lo que buscas navegando a través de nuestras secciones especializadas. Apoya el talento local de tu zona.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            
+            <a href="explorar.html?categoria=moda" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=600&q=80" alt="Moda" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">👗</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Moda Local</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=cafe" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80" alt="Café" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">☕</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Café y Alimentos</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=herramientas" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80" alt="Herramientas" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">🛠️</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Herramientas y Auto</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=hogar" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="Hogar" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">🪴</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Hogar y Decoración</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=cuidado" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Cuidado Personal" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">🧼</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Cuidado Personal</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=artesanias" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?auto=format&fit=crop&w=600&q=80" alt="Artesanías" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">🎨</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Arte y Manualidades</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=mascotas" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=600&q=80" alt="Mascotas" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">🐾</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Para Mascotas</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+            <a href="explorar.html?categoria=tecnologia" class="relative rounded-3xl overflow-hidden group aspect-square shadow-md hover:shadow-xl hover:shadow-cyan-500/20 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="Tecnología" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-cyan-900/60 transition-colors duration-300 z-10"></div>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-20 p-4">
+                    <span class="text-4xl md:text-5xl mb-3 drop-shadow-lg group-hover:-translate-y-2 transition-transform duration-300">💻</span>
+                    <h3 class="text-lg md:text-xl font-bold text-center drop-shadow-md">Tecnología y Accesorios</h3>
+                    <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-2 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">Ver productos</span>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+     <footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-300 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-bold text-slate-900 dark:text-white tracking-tighter">PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+                </div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Design by <a href="https://github.com/AyzennDev" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-bold transition-colors">@AyzennDev</a> 2026
+                </p>
+            </div>
+    </footer>
+    <script>
+        function toggleAccesibilidad() {
+            const menu = document.getElementById('menu-accesibilidad');
+            menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menu-accesibilidad');
+            const botonEngranaje = document.querySelector('[aria-label="Accesibilidad"]');
+            
+            if (botonEngranaje && menu) {
+                if (!botonEngranaje.contains(event.target) && !menu.contains(event.target) && !menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            }
+        });
+
+        let baseFontSize = 100;
+        function cambiarTamanoTexto(paso) {
+            baseFontSize += paso;
+            if(baseFontSize < 80) baseFontSize = 80;
+            if(baseFontSize > 150) baseFontSize = 150;
+            document.documentElement.style.fontSize = baseFontSize + '%';
+        }
+        function restablecerTexto() {
+            baseFontSize = 100;
+            document.documentElement.style.fontSize = '100%';
+        }
+
+        function toggleModoOscuro() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const esOscuro = html.classList.contains('dark');
+            
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            document.getElementById('texto-tema').textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'oscuro') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icono-tema').textContent = '☀️';
+                document.getElementById('texto-tema').textContent = 'Modo Claro';
+            }
+        });
+    </script>
+</body>
+</html>

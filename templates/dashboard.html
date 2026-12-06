@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - PymeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex h-screen overflow-hidden transition-colors duration-300">
+
+    <aside class="w-64 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col transition-colors">
+        
+        <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-700">
+            <a href="inicio.html" class="flex items-center gap-2 text-2xl font-bold tracking-tighter text-slate-900 dark:text-white transition-colors hover:opacity-80">
+                <span class="text-cyan-600 dark:text-cyan-400">🏪</span>
+                <span>PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </a>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4">Principal</p>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-400 rounded-xl font-semibold transition-colors">
+                <span>📊</span> Resumen
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <span>📦</span> Mis Productos
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <span>🚚</span> Pedidos <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+            </a>
+            
+            <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-6">Configuración</p>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <span>🏪</span> Perfil de Tienda
+            </a>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-between px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <div class="flex items-center gap-3"><span id="icono-tema">🌙</span> Modo Oscuro</div>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyan-100 dark:bg-slate-700 flex items-center justify-center font-bold text-cyan-700 dark:text-cyan-400">
+                    TE
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Tienda Eco</p>
+                    <button onclick="cerrarSesion()" class="text-xs text-slate-500 hover:text-red-500 transition-colors font-semibold">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-slate-900 transition-colors">
+        
+        <header class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-8 transition-colors">
+            <h1 class="text-xl font-bold text-slate-900 dark:text-white">Resumen de tu Negocio</h1>
+            <a href="nuevo-producto.html" class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-5 py-2 rounded-xl font-bold hover:shadow-lg hover:shadow-cyan-500/30 transition-all text-sm flex items-center gap-2">
+                <span>+</span> Nuevo Producto
+            </a>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Ventas del Mes</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white">$450.500</h3>
+                        </div>
+                        <div class="p-3 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl">
+                            📈
+                        </div>
+                    </div>
+                    <p class="text-xs text-green-600 dark:text-green-400 mt-4 font-semibold">+15% vs mes anterior</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Pedidos Pendientes</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white">3</h3>
+                        </div>
+                        <div class="p-3 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-xl">
+                            🚚
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">Requieren envío hoy</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Productos Activos</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white">12</h3>
+                        </div>
+                        <div class="p-3 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 rounded-xl">
+                            📦
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">2 con bajo stock</p>
+                </div>
+            </div>
+
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Pedidos por Despachar</h2>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-colors mb-8">
+                <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                    <thead class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 uppercase font-semibold text-xs">
+                        <tr>
+                            <th class="px-6 py-4">ID Pedido</th>
+                            <th class="px-6 py-4">Cliente</th>
+                            <th class="px-6 py-4">Producto</th>
+                            <th class="px-6 py-4">Total</th>
+                            <th class="px-6 py-4">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-6 py-4 font-bold text-cyan-600 dark:text-cyan-400">#1045</td>
+                            <td class="px-6 py-4">Sebastián P. (Rancagua)</td>
+                            <td class="px-6 py-4">1x Mochila Sostenible Pro</td>
+                            <td class="px-6 py-4 font-semibold">$45.990</td>
+                            <td class="px-6 py-4">
+                                <button class="text-xs bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5 rounded-lg font-bold hover:opacity-80 transition">Marcar Enviado</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-6 py-4 font-bold text-cyan-600 dark:text-cyan-400">#1044</td>
+                            <td class="px-6 py-4">María G. (Machalí)</td>
+                            <td class="px-6 py-4">2x Tote Bag Reciclada</td>
+                            <td class="px-6 py-4 font-semibold">$24.000</td>
+                            <td class="px-6 py-4">
+                                <button class="text-xs bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5 rounded-lg font-bold hover:opacity-80 transition">Marcar Enviado</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function toggleModoOscuro() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const esOscuro = html.classList.contains('dark');
+            
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'oscuro') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icono-tema').textContent = '☀️';
+            }
+        });
+
+        // Función para cerrar sesión desde el dashboard
+        function cerrarSesion() {
+            localStorage.removeItem('usuarioLogueado');
+            localStorage.removeItem('rol');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

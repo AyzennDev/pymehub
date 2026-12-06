@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300 scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Producto - PymeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 flex flex-col min-h-screen">
+
+    <div class="fixed top-4 right-4 z-50">
+        <div class="relative">
+            <button onclick="toggleAccesibilidad()" class="text-xl p-3 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" aria-label="Accesibilidad">
+                ⚙️
+            </button>
+            <div id="menu-accesibilidad" class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 p-4 z-50">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Accesibilidad</p>
+                <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-700 p-2 rounded-lg mb-3">
+                    <button onclick="cambiarTamanoTexto(-5)" class="font-bold text-lg px-2 hover:text-cyan-600 dark:text-white">-A</button>
+                    <button onclick="restablecerTexto()" class="font-bold text-sm text-slate-500 dark:text-slate-400">Reset</button>
+                    <button onclick="cambiarTamanoTexto(5)" class="font-bold text-lg px-2 hover:text-cyan-600 dark:text-white">A+</button>
+                </div>
+                <button onclick="toggleModoOscuro()" class="w-full text-left flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition dark:text-white">
+                    <span id="texto-tema">Modo Oscuro</span>
+                    <span id="icono-tema" class="text-lg">🌙</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="glass-header sticky top-0 z-50 p-3 shadow-sm dark:shadow-none transition-colors">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 md:gap-6">
+            <a href="inicio.html" class="flex items-center gap-3 text-3xl font-bold tracking-tighter text-slate-900 dark:text-white transition-colors hover:opacity-80 group">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
+                </svg>
+                <span>PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </a>
+            
+            <div class="flex-1 max-w-2xl relative hidden md:block">
+                <input type="text" placeholder="¿Qué negocio local buscas hoy?" 
+                       class="w-full py-2.5 px-5 rounded-full border-slate-200 dark:border-slate-700 border-2 bg-white/60 dark:bg-slate-800 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800 transition-all dark:text-white placeholder-slate-400 dark:placeholder-slate-500">
+                <button class="absolute right-3 top-2 text-cyan-600 dark:text-cyan-400 bg-cyan-100 dark:bg-slate-700 p-1.5 rounded-full text-xs hover:bg-cyan-200 dark:hover:bg-slate-600 transition-colors">🔍</button>
+            </div>
+
+            <div class="flex items-center gap-4 text-sm ml-auto md:ml-0 pr-12 md:pr-0">
+                <a href="login.html" class="hidden md:block bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-5 py-2 rounded-full font-bold hover:shadow-cyan-500/30 shadow-lg transition">Ingresar</a>
+                <a href="carrito.html" class="relative group ml-2">
+                    <span class="text-2xl group-hover:scale-110 transition block">🛒</span>
+                    <span class="absolute -top-1 -right-2 bg-purple-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 w-full">
+        <nav class="flex text-sm text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center"><a href="inicio.html" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Inicio</a></li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <span class="mx-2">/</span>
+                        <span id="nav-titulo" class="text-slate-800 dark:text-slate-200 font-semibold">Cargando...</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <main class="flex-grow max-w-7xl mx-auto p-4 md:px-8 w-full">
+        
+        <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 md:p-10 mb-10 transition-colors duration-300">
+            <div class="flex flex-col lg:flex-row gap-10">
+                
+                <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                    <div class="w-full aspect-square bg-slate-100 dark:bg-slate-700 rounded-2xl overflow-hidden relative">
+                        <span id="etiqueta-oferta" class="hidden absolute top-4 left-4 bg-red-500 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-md z-10">-20% Especial</span>
+                        <img id="imagen-principal" src="" alt="Producto" class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 hover:scale-105">
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 flex flex-col justify-center">
+                    <div class="flex justify-between items-start mb-2">
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Vendido por <strong id="vendedor" class="text-cyan-700 dark:text-cyan-400">...</strong></p>
+                        <div class="flex items-center gap-1 text-yellow-400 text-sm">
+                            <span>⭐ 4.9</span>
+                        </div>
+                    </div>
+
+                    <h1 id="titulo-producto" class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4 leading-tight">Cargando...</h1>
+                    
+                    <div class="mb-6 flex items-end gap-3">
+                        <span id="precio-producto" class="text-4xl font-extrabold text-cyan-600 dark:text-cyan-400 leading-none">...</span>
+                        <span id="precio-antiguo" class="text-lg text-slate-400 line-through mb-1 hidden">...</span>
+                    </div>
+
+                    <p id="descripcion-corta" class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                        Cargando descripción...
+                    </p>
+
+                    <div class="space-y-6 mb-8 border-t border-b border-slate-100 dark:border-slate-700 py-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Cantidad:</span>
+                            <div class="flex items-center bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-1">
+                                <button onclick="cambiarCantidad(-1)" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition text-lg">-</button>
+                                <input type="number" id="input-cantidad" value="1" min="1" max="10" class="w-12 text-center bg-transparent font-bold text-slate-900 dark:text-white outline-none">
+                                <button onclick="cambiarCantidad(1)" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition text-lg">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="flex-1 bg-gradient-to-r from-cyan-600 to-cyan-500 text-white py-4 px-6 rounded-2xl font-bold text-lg hover:shadow-cyan-500/50 shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>🛒</span> Agregar al Carrito
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-bold text-slate-900 dark:text-white tracking-tighter">PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </div>
+            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                Design by <a href="https://github.com/AyzennDev" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-bold transition-colors">@AyzennDev</a> 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // === LA BASE DE DATOS DE PRUEBA ===
+        const baseDeDatosProductos = {
+            'mochila': {
+                titulo: 'Mochila Sostenible Pro',
+                vendedor: 'Tienda Eco',
+                precio: '$45.990',
+                precioAntiguo: '$57.490',
+                imagen: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80',
+                descripcion: 'Mochila urbana diseñada pensando en el planeta. Fabricada localmente con PET reciclado de alta resistencia. Impermeable y con compartimento para notebook.',
+                oferta: true
+            },
+            'cafe': {
+                titulo: 'Café de Grano Premium 500g',
+                vendedor: 'Cafetería El Grano',
+                precio: '$15.990',
+                precioAntiguo: null,
+                imagen: 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=800&q=80',
+                descripcion: 'Café de grano entero tostado en Rancagua. Origen 100% Colombia. Notas a chocolate y frutos rojos. Tueste medio ideal para filtrados o espresso.',
+                oferta: false
+            },
+            'miel': {
+                titulo: 'Miel Orgánica de Bosque 1Kg',
+                vendedor: 'Apicultura Natural',
+                precio: '$8.500',
+                precioAntiguo: null,
+                imagen: 'https://images.unsplash.com/photo-1668510468038-3607aae3f03c?q=80&w=1632&auto=format&fit=crop',
+                descripcion: 'Cosecha local, 100% cruda y sin filtrar. Textura cremosa y sabor intenso a bosque nativo.',
+                oferta: false
+            },
+            'planta': {
+                titulo: 'Monstera Deliciosa',
+                vendedor: 'Vivero Raíces',
+                precio: '$22.900',
+                precioAntiguo: null,
+                imagen: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80',
+                descripcion: 'Hermosa planta de interior de fácil cuidado. Incluye macetero cerámico minimalista y sustrato preparado para su desarrollo.',
+                oferta: false
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            let productoId = urlParams.get('id');
+
+            if (!productoId || !baseDeDatosProductos[productoId]) {
+                productoId = 'mochila';
+            }
+
+            const datos = baseDeDatosProductos[productoId];
+
+            document.getElementById('page-title').textContent = datos.titulo + ' - PymeHub';
+            document.getElementById('nav-titulo').textContent = datos.titulo;
+            document.getElementById('titulo-producto').textContent = datos.titulo;
+            document.getElementById('vendedor').textContent = datos.vendedor;
+            document.getElementById('precio-producto').textContent = datos.precio;
+            document.getElementById('descripcion-corta').textContent = datos.descripcion;
+            document.getElementById('imagen-principal').src = datos.imagen;
+
+            if (datos.oferta) {
+                document.getElementById('etiqueta-oferta').classList.remove('hidden');
+            }
+            if (datos.precioAntiguo) {
+                document.getElementById('precio-antiguo').textContent = datos.precioAntiguo;
+                document.getElementById('precio-antiguo').classList.remove('hidden');
+            }
+        });
+
+        function cambiarCantidad(cambio) {
+            const input = document.getElementById('input-cantidad');
+            let valorActual = parseInt(input.value);
+            let nuevoValor = valorActual + cambio;
+            if(nuevoValor >= 1 && nuevoValor <= 10) { input.value = nuevoValor; }
+        }
+
+        function toggleAccesibilidad() {
+            const menu = document.getElementById('menu-accesibilidad');
+            menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menu-accesibilidad');
+            const botonEngranaje = document.querySelector('[aria-label="Accesibilidad"]');
+            
+            if (botonEngranaje && menu) {
+                if (!botonEngranaje.contains(event.target) && !menu.contains(event.target) && !menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            }
+        });
+
+        let baseFontSize = 100;
+        function cambiarTamanoTexto(paso) {
+            baseFontSize += paso;
+            if(baseFontSize < 80) baseFontSize = 80;
+            if(baseFontSize > 150) baseFontSize = 150;
+            document.documentElement.style.fontSize = baseFontSize + '%';
+        }
+        function restablecerTexto() {
+            baseFontSize = 100;
+            document.documentElement.style.fontSize = '100%';
+        }
+
+        function toggleModoOscuro() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const esOscuro = html.classList.contains('dark');
+            
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            document.getElementById('texto-tema').textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        }
+
+        // Cargar tema oscuro si estaba guardado
+        if (localStorage.getItem('tema') === 'oscuro') {
+            document.documentElement.classList.add('dark');
+        }
+        
+        // Modificar textos del botón de tema al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            const esOscuro = document.documentElement.classList.contains('dark');
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            document.getElementById('texto-tema').textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar Ofertas - PymeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Custom scrollbar para los filtros */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <header class="glass-header sticky top-0 z-50 p-3 shadow-sm dark:shadow-none transition-colors">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 md:gap-6">
+            <a href="inicio.html" class="flex items-center gap-3 text-3xl font-bold tracking-tighter text-slate-900 dark:text-white transition-colors hover:opacity-80 group">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
+                </svg>
+                <span>PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </a>
+            
+            <div class="flex-1 max-w-2xl relative hidden md:block">
+                <input type="text" placeholder="Buscar en todas las categorías..." value="Ofertas Especiales"
+                       class="w-full py-2.5 px-5 rounded-full border-slate-200 dark:border-slate-700 border-2 bg-white/60 dark:bg-slate-800 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800 transition-all dark:text-white">
+                <button class="absolute right-3 top-2 text-cyan-600 dark:text-cyan-400 bg-cyan-100 dark:bg-slate-700 p-1.5 rounded-full text-xs hover:bg-cyan-200 dark:hover:bg-slate-600 transition-colors">🔍</button>
+            </div>
+
+            <div class="flex items-center gap-4 text-sm">
+                <div class="relative">
+                    <button onclick="toggleAccesibilidad()" class="text-xl p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition" aria-label="Accesibilidad">⚙️</button>
+                    <div id="menu-accesibilidad" class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 p-4 z-50">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Accesibilidad</p>
+                        <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-700 p-2 rounded-lg mb-3">
+                            <button onclick="cambiarTamanoTexto(-5)" class="font-bold text-lg px-2 hover:text-cyan-600 dark:text-white">-A</button>
+                            <button onclick="restablecerTexto()" class="font-bold text-sm text-slate-500 dark:text-slate-400">Reset</button>
+                            <button onclick="cambiarTamanoTexto(5)" class="font-bold text-lg px-2 hover:text-cyan-600 dark:text-white">A+</button>
+                        </div>
+                        <button onclick="toggleModoOscuro()" class="w-full text-left flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition dark:text-white">
+                            <span id="texto-tema">Modo Oscuro</span>
+                            <span id="icono-tema" class="text-lg">🌙</span>
+                        </button>
+                    </div>
+                </div>
+                <a href="login.html" class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-5 py-2 rounded-full font-bold hover:shadow-cyan-500/30 shadow-lg transition">Ingresar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 flex flex-col lg:flex-row gap-8">
+        
+        <aside class="w-full lg:w-1/4 space-y-6">
+            
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-white">Categorías</h3>
+                <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a href="#" class="flex justify-between hover:text-cyan-600 dark:hover:text-cyan-400 font-semibold text-cyan-600 dark:text-cyan-400">Todas las Ofertas <span class="bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 rounded-full text-xs">142</span></a></li>
+                    <li><a href="#" class="flex justify-between hover:text-cyan-600 dark:hover:text-cyan-400 transition">Moda Sostenible <span class="bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 rounded-full text-xs">38</span></a></li>
+                    <li><a href="#" class="flex justify-between hover:text-cyan-600 dark:hover:text-cyan-400 transition">Café y Alimentos <span class="bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 rounded-full text-xs">56</span></a></li>
+                    <li><a href="#" class="flex justify-between hover:text-cyan-600 dark:hover:text-cyan-400 transition">Herramientas y Auto <span class="bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 rounded-full text-xs">21</span></a></li>
+                    <li><a href="#" class="flex justify-between hover:text-cyan-600 dark:hover:text-cyan-400 transition">Decoración y Hogar <span class="bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 rounded-full text-xs">27</span></a></li>
+                </ul>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-white">Ubicación de la Tienda</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" checked class="w-4 h-4 text-cyan-600 rounded border-slate-300 focus:ring-cyan-500 dark:bg-slate-700 dark:border-slate-600">
+                        <span class="text-sm text-slate-700 dark:text-slate-300">Rancagua</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 text-cyan-600 rounded border-slate-300 focus:ring-cyan-500 dark:bg-slate-700 dark:border-slate-600">
+                        <span class="text-sm text-slate-700 dark:text-slate-300">Machalí</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 text-cyan-600 rounded border-slate-300 focus:ring-cyan-500 dark:bg-slate-700 dark:border-slate-600">
+                        <span class="text-sm text-slate-700 dark:text-slate-300">Graneros</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 text-cyan-600 rounded border-slate-300 focus:ring-cyan-500 dark:bg-slate-700 dark:border-slate-600">
+                        <span class="text-sm text-slate-700 dark:text-slate-300">Todo el país (Envío)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                <h3 class="font-bold text-lg mb-4 text-slate-900 dark:text-white">Precio</h3>
+                <div class="flex gap-2 items-center">
+                    <input type="number" placeholder="Mínimo" class="w-full p-2 border border-slate-200 dark:border-slate-600 rounded-lg text-sm bg-slate-50 dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <span class="text-slate-400">-</span>
+                    <input type="number" placeholder="Máximo" class="w-full p-2 border border-slate-200 dark:border-slate-600 rounded-lg text-sm bg-slate-50 dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                </div>
+                <button class="w-full mt-4 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-white py-2 rounded-lg text-sm font-semibold hover:bg-cyan-100 dark:hover:bg-cyan-900 hover:text-cyan-700 dark:hover:text-cyan-400 transition">Aplicar Filtro</button>
+            </div>
+        </aside>
+
+        <div class="w-full lg:w-3/4">
+            
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                <h1 class="text-2xl font-extrabold text-slate-950 dark:text-white">Explorando Ofertas <span class="text-slate-400 font-normal text-lg">(142 resultados)</span></h1>
+                
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <span class="text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">Ordenar por:</span>
+                    <select class="w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-white text-sm rounded-xl focus:ring-cyan-500 focus:border-cyan-500 block p-2 transition-colors cursor-pointer outline-none shadow-sm">
+                        <option>Más relevantes</option>
+                        <option>Menor precio</option>
+                        <option>Mayor precio</option>
+                        <option>Mejor calificados</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden cursor-pointer group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <div class="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Mochila Sostenible" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow z-10">-20%</span>
+                    </div>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Tienda Eco</strong> (Rancagua)</p>
+                        <a href="producto.html" class="text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors block">Mochila Sostenible Pro</a>
+                        <div class="flex items-end justify-between gap-2 mt-3">
+                            <div>
+                                <p class="text-sm text-slate-400 line-through mb-0.5">$57.490</p>
+                                <p class="text-2xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors">$45.990</p>
+                            </div>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden cursor-pointer group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <div class="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors">
+                        <img src="https://images.unsplash.com/photo-1615746360032-1ecf87f250fb?q=80&w=1601&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Set Llaves" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow z-10">-15%</span>
+                    </div>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Ferretería Centro</strong> (Rancagua)</p>
+                        <p class="text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Set Llaves y Dados 40 pzas</p>
+                        <div class="flex items-end justify-between gap-2 mt-3">
+                            <div>
+                                <p class="text-sm text-slate-400 line-through mb-0.5">$29.990</p>
+                                <p class="text-2xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors">$25.490</p>
+                            </div>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden cursor-pointer group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <div class="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors">
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Café de Especialidad" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Tostadores del Sur</strong> (Envío Nacional)</p>
+                        <p class="text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Pack x3 Café de Especialidad</p>
+                        <div class="flex items-end justify-between gap-2 mt-3">
+                            <div>
+                                <p class="text-2xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors mt-4">$32.000</p>
+                            </div>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden cursor-pointer group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <div class="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors">
+                        <img src="https://images.unsplash.com/photo-1668510468038-3607aae3f03c?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Miel Orgánica" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Apicultura Natural</strong> (Machalí)</p>
+                        <p class="text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Miel Orgánica de Bosque 1Kg</p>
+                        <div class="flex items-end justify-between gap-2 mt-3">
+                            <div>
+                                <p class="text-2xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors mt-4">$8.500</p>
+                            </div>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden cursor-pointer group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <div class="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors">
+                        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80" alt="Planta de Interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Vivero Raíces</strong> (Graneros)</p>
+                        <p class="text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Monstera Deliciosa</p>
+                        <div class="flex items-end justify-between gap-2 mt-3">
+                            <div>
+                                <p class="text-2xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors mt-4">$22.900</p>
+                            </div>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden cursor-pointer group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <div class="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors">
+                        <img src="https://images.unsplash.com/photo-1602607203588-d6d0eda790e3?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Vela Artesanal" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Luz y Aroma</strong> (Rancagua)</p>
+                        <p class="text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Vela de Soya Lavanda</p>
+                        <div class="flex items-end justify-between gap-2 mt-3">
+                            <div>
+                                <p class="text-2xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors mt-4">$12.500</p>
+                            </div>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex justify-center mt-12 mb-8">
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-800 p-2 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+                    <button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition">←</button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-xl bg-cyan-600 text-white font-bold shadow-md shadow-cyan-500/30">1</button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-bold transition">2</button>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-bold transition">3</button>
+                    <span class="text-slate-400 px-2">...</span>
+                    <button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition">→</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+     <footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-300 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-bold text-slate-900 dark:text-white tracking-tighter">PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+                </div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Design by <a href="https://github.com/AyzennDev" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-bold transition-colors">@AyzennDev</a> 2026
+                </p>
+            </div>
+    </footer>
+    <script>
+        function toggleAccesibilidad() {
+            const menu = document.getElementById('menu-accesibilidad');
+            menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menu-accesibilidad');
+            const botonEngranaje = document.querySelector('[aria-label="Accesibilidad"]');
+            
+            if (botonEngranaje && menu) {
+                if (!botonEngranaje.contains(event.target) && !menu.contains(event.target) && !menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            }
+        });
+
+        let baseFontSize = 100;
+        function cambiarTamanoTexto(paso) {
+            baseFontSize += paso;
+            if(baseFontSize < 80) baseFontSize = 80;
+            if(baseFontSize > 150) baseFontSize = 150;
+            document.documentElement.style.fontSize = baseFontSize + '%';
+        }
+        function restablecerTexto() {
+            baseFontSize = 100;
+            document.documentElement.style.fontSize = '100%';
+        }
+
+        function toggleModoOscuro() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const esOscuro = html.classList.contains('dark');
+            
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            document.getElementById('texto-tema').textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'oscuro') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icono-tema').textContent = '☀️';
+                document.getElementById('texto-tema').textContent = 'Modo Claro';
+            }
+        });
+    </script>
+</body>
+</html>

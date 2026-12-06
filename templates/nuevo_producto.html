@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Producto - PymeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        /* Ocultar flechas de los input number */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex h-screen overflow-hidden transition-colors duration-300">
+
+    <aside class="w-64 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col transition-colors flex-shrink-0 hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-700">
+            <a href="inicio.html" class="flex items-center gap-2 text-2xl font-bold tracking-tighter text-slate-900 dark:text-white transition-colors hover:opacity-80">
+                <span class="text-cyan-600 dark:text-cyan-400">🏪</span>
+                <span>PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </a>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4">Principal</p>
+            <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <span>📊</span> Resumen
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-400 rounded-xl font-semibold transition-colors">
+                <span>📦</span> Mis Productos
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <span>🚚</span> Pedidos <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+            </a>
+            
+            <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-6">Configuración</p>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-between px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white rounded-xl font-medium transition-colors">
+                <div class="flex items-center gap-3"><span id="icono-tema">🌙</span> Modo Oscuro</div>
+            </button>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyan-100 dark:bg-slate-700 flex items-center justify-center font-bold text-cyan-700 dark:text-cyan-400">TE</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-slate-900 dark:text-white truncate">Tienda Eco</p>
+                    <a href="login.html" class="text-xs text-slate-500 hover:text-red-500 transition-colors">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-slate-900 transition-colors">
+        
+        <header class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-4 sm:px-8 transition-colors flex-shrink-0">
+            <div class="flex items-center gap-4">
+                <a href="dashboard.html" class="text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-400 font-bold transition-colors">← Volver</a>
+                <h1 class="text-xl font-bold text-slate-900 dark:text-white border-l border-slate-200 dark:border-slate-700 pl-4">Agregar Nuevo Producto</h1>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+            
+            <form action="#" method="POST" class="max-w-4xl mx-auto space-y-6 pb-12">
+                
+                <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2"><span>📝</span> Información Básica</h2>
+                    
+                    <div class="space-y-5">
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Título del Producto *</label>
+                            <input type="text" required placeholder="Ej: Mochila Sostenible Pro" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="space-y-1.5">
+                                <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Categoría *</label>
+                                <select required class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm cursor-pointer appearance-none">
+                                    <option value="" disabled selected>Selecciona una categoría...</option>
+                                    <option value="moda">Moda Local</option>
+                                    <option value="cafe">Café y Alimentos</option>
+                                    <option value="herramientas">Herramientas</option>
+                                    <option value="hogar">Hogar y Decoración</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Stock Inicial *</label>
+                                <input type="number" required placeholder="Ej: 15" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Descripción del Producto *</label>
+                            <textarea required rows="4" placeholder="Mochila urbana diseñada pensando en el planeta. Fabricada localmente con PET reciclado..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm resize-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2"><span>💰</span> Precio y Ofertas</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Precio Actual *</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-3 text-slate-400 font-bold">$</span>
+                                <input type="number" required placeholder="45990" class="w-full p-3 pl-8 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm font-bold">
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Precio Antiguo <span class="text-slate-400 font-normal">(Opcional)</span></label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-3 text-slate-400 font-bold">$</span>
+                                <input type="number" placeholder="57490" class="w-full p-3 pl-8 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm text-slate-500">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Etiqueta <span class="text-slate-400 font-normal">(Opcional)</span></label>
+                            <input type="text" placeholder="Ej: -20% Especial" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none transition-colors text-sm text-red-500 font-bold placeholder-slate-400">
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">💡 Si llenas el Precio Antiguo y la Etiqueta, el producto aparecerá destacado como en oferta.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 transition-colors">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2"><span>📸</span> Imágenes del Producto</h2>
+                    
+                    <div class="w-full border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-10 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-700/30 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors cursor-pointer group">
+                        <div class="w-16 h-16 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center text-3xl shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                            ☁️
+                        </div>
+                        <p class="font-bold text-slate-700 dark:text-slate-300 mb-1">Haz clic para subir imágenes</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">o arrastra y suelta tus archivos aquí (Max. 5MB por foto)</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-4 pt-4">
+                    <button type="button" class="px-6 py-3 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-8 py-3 rounded-xl font-bold hover:shadow-lg hover:shadow-cyan-500/30 transition-all hover:-translate-y-0.5">
+                        Publicar Producto
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function toggleModoOscuro() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const esOscuro = html.classList.contains('dark');
+            
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'oscuro') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icono-tema').textContent = '☀️';
+            }
+        });
+    </script>
+</body>
+</html>

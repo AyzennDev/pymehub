@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300 scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PymeHub - Descubre lo local</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {} } }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Glassmorphism adaptable a modo claro y oscuro */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-header {
+            background: rgba(15, 23, 42, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <header class="glass-header sticky top-0 z-50 p-3 shadow-sm dark:shadow-none transition-colors">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 md:gap-6">
+            
+            <a href="inicio.html" class="flex items-center gap-3 text-3xl font-bold tracking-tighter text-slate-900 dark:text-white transition-colors hover:opacity-80 group">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
+                </svg>
+                <span>PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+            </a>
+            
+            <div class="flex-1 max-w-2xl relative hidden md:block">
+                <input type="text" placeholder="¿Qué negocio local buscas hoy?" class="w-full py-2.5 px-5 rounded-full border-slate-200 dark:border-slate-700 border-2 bg-white/60 dark:bg-slate-800 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 dark:focus:ring-cyan-800 transition-all dark:text-white placeholder-slate-400 dark:placeholder-slate-500">
+                <button class="absolute right-3 top-2 text-cyan-600 dark:text-cyan-400 bg-cyan-100 dark:bg-slate-700 p-1.5 rounded-full text-xs hover:bg-cyan-200 dark:hover:bg-slate-600 transition-colors">🔍</button>
+            </div>
+
+            <div class="flex items-center gap-4 text-sm">
+                
+                <div id="user-guest" class="flex items-center gap-4">
+                    <a href="register.html" class="hidden md:block text-slate-600 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 font-semibold transition">Regístrate</a>
+                    <a href="login.html" class="bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-5 py-2 rounded-full font-bold hover:shadow-cyan-500/30 shadow-lg transition">Ingresar</a>
+                </div>
+
+                <div id="user-logged" class="hidden flex items-center gap-4">
+                    <span class="hidden sm:inline-block font-medium text-slate-600 dark:text-slate-300">
+                        Hola, <span id="display-name" class="font-bold text-slate-900 dark:text-white">Usuario</span> 👋
+                    </span>
+                    <a href="perfil.html" class="w-10 h-10 rounded-full bg-cyan-600 text-white flex items-center justify-center font-bold shadow-md hover:scale-105 transition-transform">
+                        P
+                    </a>
+                </div>
+
+                <a href="carrito.html" class="relative group ml-2">
+                    <span class="text-2xl group-hover:scale-110 transition block">🛒</span>
+                    <span class="absolute -top-1 -right-2 bg-purple-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+        
+        <section class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none p-10 mb-10 border border-slate-100 dark:border-slate-700 grid md:grid-cols-2 gap-10 items-center transition-colors duration-300">
+            <div class="space-y-6">
+                <span class="inline-block bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 px-4 py-1.5 rounded-full font-semibold text-sm transition-colors">Apoya lo Local, Impulsa el Cambio</span>
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tighter leading-tight text-slate-950 dark:text-white transition-colors">
+                    Descubre PYMEs <span class="text-cyan-600 dark:text-cyan-400">únicas</span> cerca de ti.
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-lg transition-colors">Productos con alma, historias de éxito y envío rápido. Tu próximo hallazgo favorito está aquí.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="explorar.html" class="inline-block bg-gradient-to-r from-cyan-600 to-cyan-500 text-white px-8 py-3 rounded-xl font-bold hover:shadow-cyan-500/50 shadow-lg transition text-center">Explorar Ofertas</a>
+                    <a href="categoria.html" class="inline-block border-2 border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 px-8 py-3 rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition text-center">Ver Categorías</a>
+                </div>
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-700 h-96 rounded-2xl flex items-center justify-center text-slate-400 dark:text-slate-500 transition-colors overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80" alt="PYME Local" class="w-full h-full object-cover">
+            </div>
+        </section>
+
+        <section id="categorias" class="mb-12 pt-24 -mt-24">
+            <h3 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 tracking-tight transition-colors">Categorías para Explorar</h3>
+            <div class="flex gap-6 overflow-x-auto pb-4 -mb-4 justify-center">
+                
+                <a href="explorar.html?categoria=moda" class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="w-20 h-20 rounded-full bg-cyan-100 dark:bg-cyan-900/30 group-hover:bg-cyan-500 transition-colors duration-300 flex items-center justify-center shadow-md dark:shadow-none border border-transparent dark:border-cyan-800">
+                        <span class="text-4xl text-cyan-600 dark:text-cyan-400 group-hover:text-white transition-colors duration-300">👗</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors">Moda Local</p>
+                </a>
+                
+                <a href="explorar.html?categoria=cafe" class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="w-20 h-20 rounded-full bg-purple-100 dark:bg-purple-900/30 group-hover:bg-purple-500 transition-colors duration-300 flex items-center justify-center shadow-md dark:shadow-none border border-transparent dark:border-purple-800">
+                        <span class="text-4xl text-purple-600 dark:text-purple-400 group-hover:text-white transition-colors duration-300">☕</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors">Café de Especialidad</p>
+                </a>
+                
+                <a href="explorar.html?categoria=herramientas" class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="w-20 h-20 rounded-full bg-slate-200 dark:bg-slate-700 group-hover:bg-cyan-500 transition-colors duration-300 flex items-center justify-center shadow-md dark:shadow-none border border-transparent dark:border-slate-600">
+                        <span class="text-4xl text-slate-600 dark:text-slate-300 group-hover:text-white transition-colors duration-300">🛠️</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors">Herramientas</p>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="text-2xl font-bold text-slate-950 dark:text-white mb-6 tracking-tight flex items-center gap-2 transition-colors">
+                Recomendaciones de <span class="font-light">PYME<span class="text-cyan-600 dark:text-cyan-400 font-bold">Hub</span></span>
+            </h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <a href="producto.html?id=mochila" class="block h-56 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Mochila Sostenible" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow z-10">Destacado</span>
+                    </a>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Tienda Eco</strong></p>
+                        <a href="producto.html?id=mochila" class="block text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Mochila Sostenible Pro</a>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-3 line-clamp-2 transition-colors">Materiales reciclados de alta resistencia.</p>
+                        <div class="flex items-end justify-between gap-2">
+                            <p class="text-3xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors">$45.990</p>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors cursor-pointer">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <a href="producto.html?id=cafe" class="block h-56 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Café de Grano" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </a>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Cafetería El Grano</strong></p>
+                        <a href="producto.html?id=cafe" class="block text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Café de Grano Premium 500g</a>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-3 line-clamp-2 transition-colors">Tostado medio, origen Colombia.</p>
+                        <div class="flex items-end justify-between gap-2">
+                            <p class="text-3xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors">$15.990</p>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors cursor-pointer">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <a href="producto.html?id=miel" class="block h-56 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1668510468038-3607aae3f03c?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Miel Orgánica" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </a>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Apicultura Natural</strong></p>
+                        <a href="producto.html?id=miel" class="block text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Miel Orgánica de Bosque 1Kg</a>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-3 line-clamp-2 transition-colors">Cosecha local, 100% cruda y sin filtrar.</p>
+                        <div class="flex items-end justify-between gap-2">
+                            <p class="text-3xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors">$8.500</p>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors cursor-pointer">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg hover:shadow-xl hover:shadow-cyan-100 dark:hover:shadow-cyan-900/20 transition-all duration-300 overflow-hidden group p-3 border border-slate-100 dark:border-slate-700 relative">
+                    <a href="producto.html?id=planta" class="block h-56 bg-slate-100 dark:bg-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mb-4 relative transition-colors cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80" alt="Planta de Interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </a>
+                    <div class="px-2 pb-2">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-1 transition-colors">Vendido por <strong class="text-cyan-700 dark:text-cyan-400">Vivero Raíces</strong></p>
+                        <a href="producto.html?id=planta" class="block text-lg font-bold text-slate-950 dark:text-white mb-1 line-clamp-1 group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">Monstera Deliciosa (Macetero Incluido)</a>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-3 line-clamp-2 transition-colors">Planta de interior de fácil cuidado.</p>
+                        <div class="flex items-end justify-between gap-2">
+                            <p class="text-3xl font-extrabold text-slate-950 dark:text-white leading-none transition-colors">$22.900</p>
+                            <button class="bg-slate-100 dark:bg-slate-700 p-3 rounded-full hover:bg-cyan-100 dark:hover:bg-slate-600 hover:text-cyan-700 dark:text-slate-300 transition-colors cursor-pointer">
+                                <span class="text-lg">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors duration-300 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-bold text-slate-900 dark:text-white tracking-tighter">PYME<span class="text-cyan-600 dark:text-cyan-400">Hub</span></span>
+                </div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">
+                    Design by <a href="https://github.com/AyzennDev" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 font-bold transition-colors">@AyzennDev</a> 2026
+                </p>
+            </div>
+    </footer>
+    <script>
+        // LÓGICA DE BIENVENIDA
+        document.addEventListener('DOMContentLoaded', () => {
+            const nombreUsuario = localStorage.getItem('usuarioLogueado');
+            const guestSection = document.getElementById('user-guest');
+            const loggedSection = document.getElementById('user-logged');
+            const nameDisplay = document.getElementById('display-name');
+
+            if (nombreUsuario) {
+                // Si hay alguien logueado:
+                guestSection.classList.add('hidden'); // Ocultamos "Ingresar"
+                loggedSection.classList.remove('hidden'); // Mostramos "Perfil"
+                nameDisplay.textContent = nombreUsuario; // Ponemos tu nombre
+            } else {
+                // Si no hay nadie:
+                guestSection.classList.remove('hidden');
+                loggedSection.classList.add('hidden');
+            }
+
+            // Mantener modo oscuro
+            if (localStorage.getItem('tema') === 'oscuro') {
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        // (Mantén tus funciones de toggleAccesibilidad, modo oscuro y tamaño de texto aquí...)
+    
+        function toggleAccesibilidad() {
+            const menu = document.getElementById('menu-accesibilidad');
+            menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menu-accesibilidad');
+            const botonEngranaje = document.querySelector('[aria-label="Accesibilidad"]');
+            if (botonEngranaje && menu) {
+                if (!botonEngranaje.contains(event.target) && !menu.contains(event.target) && !menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
+            }
+        });
+
+        let baseFontSize = 100;
+        function cambiarTamanoTexto(paso) {
+            baseFontSize += paso;
+            if(baseFontSize < 80) baseFontSize = 80;
+            if(baseFontSize > 150) baseFontSize = 150;
+            document.documentElement.style.fontSize = baseFontSize + '%';
+        }
+        function restablecerTexto() {
+            baseFontSize = 100;
+            document.documentElement.style.fontSize = '100%';
+        }
+
+        function toggleModoOscuro() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const esOscuro = html.classList.contains('dark');
+            document.getElementById('icono-tema').textContent = esOscuro ? '☀️' : '🌙';
+            document.getElementById('texto-tema').textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+            localStorage.setItem('tema', esOscuro ? 'oscuro' : 'claro');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'oscuro') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('icono-tema').textContent = '☀️';
+                document.getElementById('texto-tema').textContent = 'Modo Claro';
+            }
+        });
+    </script>
+</body>
+</html>
